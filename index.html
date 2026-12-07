@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=display" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <button class="brand" aria-label="Chess Club home">
+          <span class="brand-mark">♞</span>
+          <span>CHESS CLUB</span>
+        </button>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="play">
+            <span class="nav-icon">♟</span><span>Play</span>
+          </button>
+          <button class="nav-item" data-view="puzzles">
+            <span class="nav-icon">⌁</span><span>Puzzles</span>
+          </button>
+          <button class="nav-item" data-view="learn">
+            <span class="nav-icon">▦</span><span>Learn</span>
+          </button>
+          <button class="nav-item" data-view="watch">
+            <span class="nav-icon">◉</span><span>Watch</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item">
+            <span class="nav-icon">⚙</span><span>Settings</span>
+          </button>
+          <button class="profile">
+            <span class="avatar">Y</span>
+            <span class="profile-copy">
+              <strong>You</strong>
+              <small>● Online</small>
+            </span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="game-area">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">YOU PLAY WHITE</span>
+            <h1>증강 체스 · AI 대전</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="rotateButton" aria-label="Rotate board">↻</button>
+            <button class="icon-button" aria-label="More options">•••</button>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <section class="board-column">
+            <div class="player-row opponent">
+              <span class="avatar opponent-avatar">♞</span>
+              <div class="player-info">
+                <strong>Chess AI</strong>
+                <span id="aiStatus">Rating 1600</span>
+              </div>
+              <div class="captured" id="capturedBlack"></div>
+              <div class="clock" id="clockBlack">09:58</div>
+            </div>
+
+            <div class="board-wrap">
+              <div class="board" id="board" aria-label="Chess board"></div>
+            </div>
+
+            <div class="player-row self">
+              <span class="avatar self-avatar">Y</span>
+              <div class="player-info">
+                <strong>You</strong>
+                <span><b>♟</b> 1628</span>
+              </div>
+              <div class="captured" id="capturedWhite"></div>
+              <div class="clock active" id="clockWhite">10:00</div>
+            </div>
+          </section>
+
+          <aside class="game-panel">
+            <div class="panel-tabs">
+              <button class="panel-tab active">Moves</button>
+              <button class="panel-tab">Chat</button>
+            </div>
+            <div class="augment-bar" aria-label="Augmented chess abilities">
+              <button class="augment-card" data-power="shield">
+                <span class="augment-icon">◇</span>
+                <span><strong>Shield</strong><small>Protect a piece</small></span>
+              </button>
+              <button class="augment-card" data-power="dash">
+                <span class="augment-icon">»</span>
+                <span><strong>Dash</strong><small>Move twice</small></span>
+              </button>
+              <button class="augment-card" data-power="nova">
+                <span class="augment-icon">✦</span>
+                <span><strong>Nova</strong><small>Remove an enemy</small></span>
+              </button>
+            </div>
+            <div class="move-list" id="moveList">
+              <div class="empty-moves">
+                <span>♞</span>
+                <p>Waiting for the opening move</p>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button class="action-button" id="undoButton">
+                <span>↶</span> Undo
+              </button>
+              <button class="action-button" id="drawButton">
+                <span>½</span> Draw
+              </button>
+              <button class="action-button resign" id="resignButton">
+                <span>⚑</span> Resign
+              </button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
